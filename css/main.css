@@ -1,0 +1,54 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg,#00f260,#0575e6,#43e97b);
+  background-size:400% 400%;
+  animation: gradientShift 6s ease infinite;
+  cursor:pointer;
+  overflow:hidden;
+  position:relative;
+}
+@keyframes gradientShift {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+.sparkle {
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  opacity:0.7;
+  animation: twinkle 2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity:0.2; transform:scale(0.8); }
+  50% { opacity:1; transform:scale(1.3); }
+}
+.surprise-card {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border:1px solid rgba(255,255,255,0.4);
+  border-radius:20px;
+  padding:36px 30px;
+  max-width: min(320px, 88vw);
+  text-align:center;
+  color:#fff;
+  font-size:19px;
+  font-weight:600;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.04); }
+}
+.hint {
+  margin-top:16px;
+  font-size:13px;
+  font-weight:400;
+  opacity:0.85;
+}

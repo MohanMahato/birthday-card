@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Magic Birthday Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/love-cards.css">
+</head>
+<body>
+  <div class="sky" id="sky"></div>
+
+  <div class="scene">
+    <div class="book" id="book" onclick="toggleBook()">
+      <div class="inside-page">
+        <div class="avatar">🎂</div>
+        <h2 id="insideHeading">Happy Birthday!!</h2>
+        <p id="insideMsg">Dear Friend, Happy Birthday! 🎉🥳
+Wishing you happiness, success and lots of fun.
+May all your dreams come true. Enjoy your special day!</p>
+        <p class="signature">Your Friend 😊</p>
+      </div>
+      <div class="cover-page" id="coverPage">
+        <span class="candle-icon">🕯️</span>
+        <h1>HAPPY<br>BIRTHDAY</h1>
+        <p class="to-you">to you!</p>
+        <span class="tap-hint" id="tapHint">Tap to open 👆</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-actions">
+    <button class="back-btn" onclick="goBack()">⬅ Back to Wish</button>
+  </div>
+
+<script src="js/love-cards.js"></script>
+</body>
+</html>

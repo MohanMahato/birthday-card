@@ -1,0 +1,210 @@
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width:100%;
+  overflow-x:hidden;
+}
+body {
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:'Poppins', sans-serif;
+  background: radial-gradient(ellipse at top, #1a2456 0%, #0b0f2c 70%);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding: 24px 16px;
+}
+
+/* ---------- Background sky decorations ---------- */
+.sky {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.star-dot {
+  position:absolute;
+  background:#fff;
+  border-radius:50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity:0.2; }
+  50% { opacity:1; }
+}
+.balloon {
+  position:absolute;
+  font-size: clamp(20px, 6vw, 32px);
+  animation: floatBalloon linear infinite;
+  opacity:0.9;
+}
+@keyframes floatBalloon {
+  from { transform: translateY(110vh) rotate(-5deg); }
+  to { transform: translateY(-15vh) rotate(5deg); }
+}
+.comet {
+  position:absolute;
+  width: clamp(60px, 18vw, 110px);
+  height:2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.8));
+  border-radius:2px;
+  animation: comet-move linear infinite;
+  opacity:0.6;
+}
+@keyframes comet-move {
+  from { transform: translate(0,0) rotate(-20deg); opacity:0; }
+  10% { opacity:0.7; }
+  90% { opacity:0.7; }
+  to { transform: translate(-40vw, 40vh) rotate(-20deg); opacity:0; }
+}
+
+/* ---------- Flip Book ---------- */
+.scene {
+  position:relative;
+  z-index:1;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  perspective: 1400px;
+}
+
+.book {
+  position:relative;
+  width: min(300px, 88vw);
+  aspect-ratio: 3 / 4;
+  cursor:pointer;
+  touch-action: manipulation;
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+.inside-page,
+.cover-page {
+  position:absolute;
+  inset:0;
+  border-radius:16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+}
+
+.inside-page {
+  background:#fffaf6;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding: clamp(14px, 5vw, 22px);
+  overflow-y:auto;
+}
+.avatar {
+  width: clamp(56px, 16vw, 72px);
+  height: clamp(56px, 16vw, 72px);
+  border-radius:50%;
+  background: linear-gradient(135deg,#ff8fb1,#ff5e9d);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: clamp(26px, 7vw, 34px);
+  margin-bottom:10px;
+  box-shadow: 0 6px 16px rgba(255,94,157,0.4);
+  flex-shrink:0;
+}
+.inside-page h2 {
+  font-family:'Dancing Script', cursive;
+  font-size: clamp(20px, 6vw, 26px);
+  color:#d6336c;
+  margin-bottom:10px;
+}
+.inside-page p#insideMsg {
+  font-size: clamp(12.5px, 3.6vw, 14px);
+  color:#4a4a4a;
+  line-height:1.5;
+  margin-bottom:14px;
+}
+.signature {
+  font-family:'Dancing Script', cursive;
+  font-size: clamp(16px, 4.5vw, 19px);
+  color:#ff5e9d;
+  margin-top:auto;
+}
+
+.cover-page {
+  background: linear-gradient(160deg, #fff0f3, #ffd9e3);
+  border: 3px solid #ff8fab;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(.45,.05,.55,.95);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  padding: 10px;
+}
+.book.open .cover-page {
+  transform: rotateY(-150deg);
+  box-shadow: -10px 10px 30px rgba(0,0,0,0.35);
+}
+.candle-icon {
+  font-size: clamp(22px, 6vw, 28px);
+  margin-bottom:6px;
+}
+.cover-page h1 {
+  font-size: clamp(20px, 6.2vw, 27px);
+  color:#d6336c;
+  letter-spacing:1px;
+  line-height:1.25;
+  font-weight:700;
+}
+.cover-page .to-you {
+  font-family:'Dancing Script', cursive;
+  font-size: clamp(17px, 5vw, 21px);
+  color:#ff5e9d;
+  margin-top:4px;
+}
+.cover-page .tap-hint {
+  position:absolute;
+  bottom: clamp(10px, 3vw, 16px);
+  font-size: clamp(10.5px, 3vw, 12px);
+  color:#a85070;
+  opacity:0.85;
+  animation: pulseHint 1.6s ease-in-out infinite;
+}
+@keyframes pulseHint {
+  0%,100% { opacity:0.5; }
+  50% { opacity:1; }
+}
+.book.open .tap-hint { display:none; }
+
+/* ---------- Footer ---------- */
+.footer-actions {
+  position:relative;
+  z-index:1;
+  margin-top: clamp(28px, 6vh, 40px);
+  text-align:center;
+}
+.back-btn {
+  padding: 13px 30px;
+  border:none;
+  border-radius:30px;
+  background: rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.35);
+  color:#fff;
+  font-weight:600;
+  font-size: clamp(13px, 3.6vw, 14px);
+  cursor:pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease;
+  min-height:44px;
+}
+.back-btn:active { transform: scale(0.95); }
+
+/* ---------- Small phone tweak ---------- */
+@media (max-width: 360px) {
+  .book { width: 90vw; }
+}
